@@ -1,0 +1,50 @@
+name: Ops SSH
+
+# Разовые ops-команды на vapeserver (workflow_dispatch вручную).
+# Используется, когда локальная машина не может подключиться (edge-троттлинг
+# хостера) или для диагностики. Команда выполняется от admin; для sudo —
+# `echo "$SUDO_PASS" | sudo -S …` с секретом SUDO_PASS.
+# Секреты: те же DEPLOY_SSH_KEY / DEPLOY_HOST / DEPLOY_PORT / DEPLOY_USER
+# (+ SUDO_PASS при необходимости). Не запускайте с секретами в команде.
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "Команда для выполнения на сервере (shell)"
+        required: true
+        type: string
+      use_sudo:
+        description: "Выполнить через sudo (пароль из секрета SUDO_PASS)"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: ops-ssh
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${{ secrets.DEPLOY_PORT }}" "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Run command
+        env:
+          COMMAND: ${{ inputs.command }}
+          SUDO_PASS: ${{ secrets.SUDO_PASS }}
+        run: |
+          if [ "${{ inputs.use_sudo }}" = "true" ]; then
+            printf '%s\n' "$SUDO_PASS" | ssh -i ~/.ssh/deploy_key -p "${{ secrets.DEPLOY_PORT }}" \
+              "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+              "sudo -S -p '' bash -c '$COMMAND'"
+          else
+            ssh -i ~/.ssh/deploy_key -p "${{ secrets.DEPLOY_PORT }}" \
+              "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+              "$COMMAND"
+          fi
