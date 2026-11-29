@@ -1,0 +1,139 @@
+@import "./tokens.css";
+
+/* Базовые стили — сокращённое зеркало base.css основного сайта:
+   те же reset, типографика, фокус и выделение, но без стилей
+   каталога и сцен героя. */
+:root {
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  overflow-wrap: anywhere;
+}
+/* Заголовок первого экрана — фирменный дисплейный шрифт сети,
+   как brand-link и заголовки секций основного сайта. */
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.12;
+}
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+.caption {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: 1.4;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  transform: translateY(calc(-100% - 32px));
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  transform: none;
+}
+/* Каскадное появление контента при загрузке: чистый CSS (работает и без
+   JS), шаги задаёт --enter-step на каждом блоке. */
+html.js-enter [data-enter] {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: landing-fade-up 0.6s var(--easing-standard) forwards;
+  animation-delay: calc(var(--enter-step, 0) * 80ms);
+}
+@keyframes landing-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html.js-enter [data-enter] {
+    opacity: 1;
+    transform: none;
+  }
+}
