@@ -7,11 +7,13 @@
 // Bunker_WebSite/nuxt.config.ts (docs/COMPLIANCE.md).
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "img-src 'self' data:",
+  // mc.yandex.ru — Яндекс.Метрика (скрипт, пиксель noscript, beacon-отправка);
+  // счётчик грузится только после согласия на аналитические cookie.
+  "img-src 'self' data: https://mc.yandex.ru",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  "connect-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "connect-src 'self' https://mc.yandex.ru",
+  "script-src 'self' 'unsafe-inline' https://mc.yandex.ru",
   "frame-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -27,6 +29,14 @@ export default defineNuxtConfig({
       // в canonical/OG сериализуется в punycode — см. app/config/site.ts).
       // Переменная окружения: NUXT_PUBLIC_SITE_URL.
       siteUrl: "https://бункер-табак.рф",
+      // Яндекс.Метрика: тот же счётчик сети, что и на web.-домене
+      // (app/utils/metrika.ts). auto — только production-сборка на
+      // публичном домене; 0 — никогда; 1 — всегда.
+      // Переменная окружения: NUXT_PUBLIC_METRIKA_ENABLED.
+      metrikaEnabled: "auto",
+      // Переменная окружения: NUXT_PUBLIC_METRIKA_COUNTER_ID. В static-
+      // сборке значения читаются на этапе nuxt generate.
+      metrikaCounterId: "113941581",
     },
   },
   devtools: { enabled: false },

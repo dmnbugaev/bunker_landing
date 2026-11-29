@@ -41,6 +41,7 @@
     <div class="page__column page__column--footer">
       <LandingFooter />
     </div>
+    <LandingConsent />
   </div>
 </template>
 
