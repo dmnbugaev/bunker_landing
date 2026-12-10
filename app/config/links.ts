@@ -23,11 +23,33 @@ export const bunkerContacts = {
 
 /** Сведения о продавце для подвала (Bunker_WebSite → legal.ts). */
 export const sellerRequisites = {
-  legalName: "Индивидуальный предприниматель Матвеева Алина Александровна",
-  shortName: "ИП Матвеева А. А.",
   inn: "645332157743",
   ogrnip: "326645700028020",
 } as const;
+
+/** Лицензии магазинов (Bunker_WebSite → server/data/store-licenses.ts). */
+export const licensedStores = [
+  {
+    name: "Рахова, 64/70а",
+    address: "ул. Рахова, 64/70а",
+    license: {
+      number: "Л138-01576-64/08622600",
+      issuedOn: "03.12.2026",
+      validUntil: "03.12.2027",
+      authority: "Министерством экономического развития Саратовской области",
+    },
+  },
+  {
+    name: "Горького, 30",
+    address: "ул. имени А.М. Горького, 30",
+    license: {
+      number: "Л138-01576-64/08366559",
+      issuedOn: "23.11.2026",
+      validUntil: "23.11.2028",
+      authority: "Министерством экономического развития Саратовской области",
+    },
+  },
+] as const;
 
 /** Имена иконок LandingIcon (фирменный набор основного сайта). */
 export type LandingIconName =

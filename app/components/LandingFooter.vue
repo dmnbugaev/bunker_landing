@@ -1,15 +1,19 @@
 <!-- Подвал лендинга: возрастная маркировка 18+ с предупреждением о вреде
      никотина, оговорка «не публичная оферта», телефон сети, копирайт с
-     автоматически обновляемым годом, реквизиты продавца (короткое и
-     полное наименование, ИНН, ОГРНИП) и ссылки на юридические страницы
-     основного сайта.
+     автоматически обновляемым годом, реквизиты продавца (ИНН, ОГРНИП),
+     лицензии магазинов и ссылки на юридические страницы основного сайта.
      Юридический срез: 436-ФЗ и 15-ФЗ ст. 19 (маркировка и предупреждение),
      ЗоЗПП ст. 8–10 и 149-ФЗ ст. 10 (реквизиты и контакты продавца);
      формулировки — дословно по образцу AppFooter/LegalNotice основного
      сайта. Бейдж 18+ — та же скошенная плашка, что в футере основного
      сайта (.footer-bottom__age). -->
 <script setup lang="ts">
-import { bunkerContacts, legalLinks, sellerRequisites } from "~/config/links";
+import {
+  bunkerContacts,
+  legalLinks,
+  licensedStores,
+  sellerRequisites,
+} from "~/config/links";
 
 // Год копирайта вычисляется и на сервере, и на клиенте одинаково
 // (значение совпадает, кроме полуночи 31 декабря — редкий кейс,
@@ -38,13 +42,24 @@ const year = new Date().getFullYear();
       <a :href="bunkerContacts.phoneHref">{{ bunkerContacts.phone }}</a>
     </p>
     <p class="footer__requisites caption">
-      © {{ year }} Бункер · {{ sellerRequisites.shortName }}<br />
-      <span
-        >{{ sellerRequisites.legalName }}<br />
-        ИНН {{ sellerRequisites.inn }} · ОГРНИП
-        {{ sellerRequisites.ogrnip }}</span
-      >
+      © {{ year }} Бункер<br />
+      ИНН {{ sellerRequisites.inn }} · ОГРНИП {{ sellerRequisites.ogrnip }}
     </p>
+    <section class="footer__licenses caption" aria-labelledby="licenses-title">
+      <h2 id="licenses-title">Лицензирование розничной продажи</h2>
+      <p>
+        Розничная продажа табачной и никотинсодержащей продукции осуществляется
+        на основании лицензий:
+      </p>
+      <ul>
+        <li v-for="store in licensedStores" :key="store.license.number">
+          {{ store.name }} ({{ store.address }}) — лицензия №
+          {{ store.license.number }}, выдана {{ store.license.issuedOn }}
+          {{ store.license.authority }}, действительна до
+          {{ store.license.validUntil }}.
+        </li>
+      </ul>
+    </section>
     <nav class="footer__legal" aria-label="Юридическая информация">
       <a
         v-for="link in legalLinks"
@@ -123,8 +138,19 @@ const year = new Date().getFullYear();
 .footer__requisites {
   font-size: var(--font-size-body-sm);
 }
-.footer__requisites span {
-  font-size: var(--font-size-caption);
+.footer__licenses {
+  max-width: 46ch;
+}
+.footer__licenses h2 {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-body-sm);
+}
+.footer__licenses ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  text-align: left;
 }
 .footer__legal {
   display: flex;

@@ -56,9 +56,11 @@ tests/               # локальные проверки (visual/state/perf) �
 
 ## Данные: единственный источник правды
 
-Все ссылки, телефон и реквизиты лежат в `app/config/links.ts` и взяты из
-основного сайта (`shared/content/bunker.ts`, `shared/content/legal.ts`).
-Компоненты данные не дублируют. Осознанные исключения:
+Все ссылки, телефон, реквизиты и лицензии лежат в `app/config/links.ts` и взяты
+из основного сайта (`shared/content/bunker.ts`, `shared/content/legal.ts`,
+`server/data/store-licenses.ts`, `server/data/store-names.ts`,
+`server/data/store-addresses.ts`). Компоненты данные не дублируют. Осознанные
+исключения:
 
 - **Почты нет**: `info@bunker.example` в основном сайте — заглушка
   (TODO владельца, `docs/NEEDS-DATA.md`), поэтому на лендинге не публикуется;
