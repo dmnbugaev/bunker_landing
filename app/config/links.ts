@@ -58,7 +58,7 @@ export const landingLinks: readonly LandingLinkConfig[] = [
   {
     icon: "site",
     title: "Основной сайт",
-    description: "Каталог товаров, наличие и бронирование",
+    description: "Каталог товаров, наличие и цена",
     href: WEB_BASE,
     external: true,
     primary: true,
